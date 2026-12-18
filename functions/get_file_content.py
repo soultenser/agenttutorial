@@ -2,6 +2,25 @@ import os
 
 MAX_CHARS = 10000
 
+schema_get_file_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Get content of the selected file",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to get the content from, relative to the working directory",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}
+
+
 def get_file_content(working_directory: str, file_path: str) -> str:
     try:
         abs_workdir = os.path.abspath(working_directory)
